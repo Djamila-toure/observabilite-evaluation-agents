@@ -1,0 +1,16 @@
+{
+  "title": "Agent IA",
+  "uid": "agent-ia",
+  "schemaVersion": 39,
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    { "id": 1, "title": "Requêtes par statut", "type": "timeseries", "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (status) (rate(agent_requests_total[1m]))" }] },
+    { "id": 2, "title": "Latence p95 (s)", "type": "timeseries", "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le) (rate(agent_latency_seconds_bucket[5m])))" }] },
+    { "id": 3, "title": "Tokens", "type": "timeseries", "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (direction) (agent_tokens_total)" }] },
+    { "id": 4, "title": "Coût estimé (€)", "type": "stat", "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "agent_cost_euros_total" }] }
+  ]
+}
